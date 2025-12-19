@@ -1,3 +1,43 @@
+/* Nouvelle disposition score + boutons AKA/AO */
+.score-row {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  gap: 2vw;
+}
+.points-buttons.left {
+  flex-direction: column;
+  align-items: flex-end;
+  justify-content: center;
+  display: flex;
+  gap: 1vw;
+}
+.points-buttons.right {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  display: flex;
+  gap: 1vw;
+}
+.score-row .score {
+  min-width: 12vw;
+  font-size: calc(var(--score-size) * 1.5);
+  margin: 0 2vw;
+  flex: 1 1 0;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.score-row .btn-point {
+  font-size: 1rem;
+  padding: 0.5vw 1vw;
+  max-width: 140px;
+  width: 100%;
+  letter-spacing: 0.02em;
+}
 /* Bouton plein écran en haut à droite */
 #btn-fullscreen {
   position: fixed;

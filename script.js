@@ -146,13 +146,13 @@ function resetChrono() {
 // 1. Lecture de la première seconde
 // 2. Puis lecture complète
 function playShibaraku() {
+  const bellAudio = document.getElementById('bell-audio');
+  if (!bellAudio) return;
   bellAudio.currentTime = 0;
   bellAudio.play();
-  // Arrête le son après 0.5 seconde
   let firstTimeout = setTimeout(function() {
     bellAudio.pause();
     bellAudio.currentTime = 0;
-    // Lecture complète après un court délai
     setTimeout(function() {
       bellAudio.play();
     }, 100);
