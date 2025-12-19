@@ -206,6 +206,16 @@ html, body {
   border-right: 0.5vw solid #fff2;
 }
 
+.logo-img {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  border: 3px solid #ffd700;
+  box-shadow: 0 3px 12px rgba(255, 215, 0, 0.4);
+}
+
 #chrono-input {
   font-size: calc(var(--input-size) * 1.2);
   font-weight: bold;
