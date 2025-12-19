@@ -112,18 +112,24 @@ function startChrono() {
         playShibaraku();
         chrono.shibarakuPlayed = true;
       }
-    } else {
-      stopChrono();
+    } else if (chrono.remaining === 0) {
+      // Fin du temps : buzzer officiel
+      if (!chrono.buzzerPlayed) {
+        playEndTimeBuzzer();
+        chrono.buzzerPlayed = true;
+      }
+      stopChrono(true); // Arrêt définitif
     }
   }, 1000);
 }
 
-function stopChrono() {
+function stopChrono(final = false) {
   if (!chrono.running) return;
   chrono.running = false;
   clearInterval(chrono.intervalId);
-  btnStart.disabled = false;
+  btnStart.disabled = true; // Bloque toute reprise si fin du temps
   btnPause.disabled = true;
+  if (!final) btnStart.disabled = false;
 }
 
 function resetChrono() {
@@ -131,6 +137,7 @@ function resetChrono() {
   chrono.initial = parseInt(chronoInputEl.value, 10) || 180;
   chrono.remaining = chrono.initial;
   chrono.shibarakuPlayed = false;
+  chrono.buzzerPlayed = false; // Reset buzzer
   updateChronoDisplay();
   setChronoInputState(true);
   btnStart.disabled = false;
@@ -141,6 +148,21 @@ function resetChrono() {
 
 // =========================
 // Fonctions Shibaraku (cloche)
+// =========================
+// Fonction dédiée : buzzer de fin de temps
+// =========================
+function playEndTimeBuzzer() {
+  // Arrête tout autre son (ex : cloche)
+  const bellAudio = document.getElementById('bell-audio');
+  if (bellAudio && !bellAudio.paused) bellAudio.pause();
+  // Sélectionne l'audio du buzzer
+  const buzzerAudio = document.getElementById('buzzer-audio');
+  if (buzzerAudio) {
+    buzzerAudio.pause();
+    buzzerAudio.currentTime = 0;
+    buzzerAudio.play();
+  }
+}
 // =========================
 // Joue le son de la cloche (bellsound.mp3) :
 // 1. Lecture de la première seconde
