@@ -1,0 +1,223 @@
+/*
+  style.css - Score Karaté
+  Design responsive, contrasté, couleurs AKA (rouge) et AO (bleu), boutons larges, polices système, pas de police externe.
+*/
+
+:root {
+  --aka-red: #d32f2f;
+  --ao-blue: #1976d2;
+  --bg-dark: #181818;
+  --text-light: #fff;
+  --btn-bg: #222;
+  --btn-hover: #444;
+  --border-radius: 1.2rem;
+  --score-size: 7vw;
+  --chrono-size: 8vw;
+  --label-size: 2vw;
+  --btn-size: 2.5vw;
+  --input-size: 2vw;
+  --max-width: 1800px;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  background: var(--bg-dark);
+  color: var(--text-light);
+  font-family: system-ui, Arial, sans-serif;
+  width: 100vw;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#scoreboard {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  height: 100vh;
+  max-width: var(--max-width);
+  margin: 0 auto;
+}
+
+.fighter {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 2vw 1vw;
+  min-width: 0;
+}
+
+.fighter.red {
+  background: linear-gradient(135deg, var(--aka-red) 80%, #fff0 100%);
+  border-right: 0.5vw solid #fff2;
+}
+
+.fighter.blue {
+  background: linear-gradient(225deg, var(--ao-blue) 80%, #fff0 100%);
+  border-left: 0.5vw solid #fff2;
+}
+
+.label {
+  font-size: var(--label-size);
+  font-weight: bold;
+  letter-spacing: 0.1em;
+  margin-bottom: 1vw;
+  text-shadow: 1px 1px 4px #000a;
+}
+
+.fighter-name {
+  font-size: var(--input-size);
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.5vw 1vw;
+  margin-bottom: 2vw;
+  background: #fff3;
+  color: var(--text-light);
+  outline: none;
+  width: 80%;
+  max-width: 350px;
+  transition: background 0.2s;
+}
+.fighter-name:disabled {
+  background: #fff1;
+  color: #ccc;
+}
+
+.score {
+  font-size: var(--score-size);
+  font-weight: bold;
+  margin: 1vw 0 2vw 0;
+  text-shadow: 2px 2px 8px #000a;
+  letter-spacing: 0.1em;
+}
+
+.points-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1vw;
+  width: 100%;
+  align-items: center;
+}
+
+.btn-point {
+  font-size: var(--btn-size);
+  font-weight: bold;
+  padding: 1vw 2vw;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--btn-bg);
+  color: var(--text-light);
+  cursor: pointer;
+  margin-bottom: 0.5vw;
+  width: 80%;
+  max-width: 300px;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn-point:hover, .btn-point:active {
+  background: var(--btn-hover);
+  transform: scale(1.04);
+}
+
+/* Zone centrale (Chronomètre) */
+.center {
+  flex: 1.2 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #222c;
+  min-width: 0;
+  border-left: 0.5vw solid #fff2;
+  border-right: 0.5vw solid #fff2;
+}
+
+#chrono-input {
+  font-size: var(--input-size);
+  font-weight: bold;
+  text-align: center;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 0.5vw 1vw;
+  margin-bottom: 1vw;
+  background: #fff3;
+  color: var(--text-light);
+  outline: none;
+  width: 60%;
+  max-width: 200px;
+  transition: background 0.2s;
+}
+#chrono-input:disabled {
+  background: #fff1;
+  color: #ccc;
+}
+
+#chrono-display {
+  font-size: var(--chrono-size);
+  font-weight: bold;
+  margin: 1vw 0 2vw 0;
+  text-shadow: 2px 2px 8px #000a;
+  letter-spacing: 0.1em;
+}
+
+.chrono-controls {
+  display: flex;
+  flex-direction: row;
+  gap: 1vw;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.chrono-controls button {
+  font-size: var(--btn-size);
+  font-weight: bold;
+  padding: 1vw 2vw;
+  border: none;
+  border-radius: var(--border-radius);
+  background: var(--btn-bg);
+  color: var(--text-light);
+  cursor: pointer;
+  margin-bottom: 0.5vw;
+  min-width: 150px;
+  transition: background 0.2s, transform 0.1s;
+}
+.chrono-controls button:hover, .chrono-controls button:active {
+  background: var(--btn-hover);
+  transform: scale(1.04);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  #scoreboard {
+    flex-direction: column;
+    height: auto;
+    min-height: 100vh;
+  }
+  .fighter, .center {
+    min-height: 30vh;
+    border: none;
+    border-bottom: 0.5vw solid #fff2;
+  }
+  .center {
+    border: none;
+    border-top: 0.5vw solid #fff2;
+    border-bottom: 0.5vw solid #fff2;
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --score-size: 12vw;
+    --chrono-size: 13vw;
+    --label-size: 4vw;
+    --btn-size: 4vw;
+    --input-size: 4vw;
+  }
+  .points-buttons, .chrono-controls {
+    gap: 2vw;
+  }
+}
