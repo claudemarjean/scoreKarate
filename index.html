@@ -7,6 +7,19 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <!-- Bouton plein écran -->
+  <button id="btn-fullscreen" title="Plein écran" aria-label="Plein écran">
+    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="4" y="4" width="8" height="2" rx="1" fill="#ffd700"/>
+      <rect x="4" y="4" width="2" height="8" rx="1" fill="#ffd700"/>
+      <rect x="20" y="4" width="8" height="2" rx="1" fill="#ffd700"/>
+      <rect x="26" y="4" width="2" height="8" rx="1" fill="#ffd700"/>
+      <rect x="4" y="26" width="8" height="2" rx="1" fill="#ffd700"/>
+      <rect x="4" y="20" width="2" height="8" rx="1" fill="#ffd700"/>
+      <rect x="20" y="26" width="8" height="2" rx="1" fill="#ffd700"/>
+      <rect x="26" y="20" width="2" height="8" rx="1" fill="#ffd700"/>
+    </svg>
+  </button>
   <div id="scoreboard">
     <!-- Zone Combattant AKA (Rouge) -->
     <section id="aka" class="fighter red">
@@ -22,8 +35,8 @@
 
     <!-- Zone Chronomètre Centrale -->
     <section id="chrono" class="center">
-      <div class="label">Chronomètre</div>
-      <input type="number" id="chrono-input" min="1" max="5999" value="180" step="1" autocomplete="off"> <!-- en secondes -->
+      <div class="label">Chronomètre(sec)</div>
+      <input type="number" id="chrono-input" min="1" max="5999" value="180" step="1" autocomplete="off" placeholder="Secondes"> <!-- en secondes -->
       <div id="chrono-display">03:00</div>
       <div class="chrono-controls">
         <button id="btn-start" title="Démarrer" aria-label="Démarrer">

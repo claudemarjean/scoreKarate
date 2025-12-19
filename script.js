@@ -27,7 +27,36 @@ const btnStart = document.getElementById('btn-start');
 const btnPause = document.getElementById('btn-pause');
 const btnReset = document.getElementById('btn-reset');
 const btnShibaraku = document.getElementById('btn-shibaraku');
-const bellAudio = document.getElementById('bell-audio');
+
+const btnFullscreen = document.getElementById('btn-fullscreen');
+
+// Fonction pour activer le mode plein écran
+function toggleFullscreen() {
+  const docElm = document.documentElement;
+  if (!document.fullscreenElement) {
+    if (docElm.requestFullscreen) {
+      docElm.requestFullscreen();
+    } else if (docElm.mozRequestFullScreen) { /* Firefox */
+      docElm.mozRequestFullScreen();
+    } else if (docElm.webkitRequestFullscreen) { /* Chrome, Safari & Opera */
+      docElm.webkitRequestFullscreen();
+    } else if (docElm.msRequestFullscreen) { /* IE/Edge */
+      docElm.msRequestFullscreen();
+    }
+  } else {
+    if (document.exitFullscreen) {
+      document.exitFullscreen();
+    } else if (document.mozCancelFullScreen) {
+      document.mozCancelFullScreen();
+    } else if (document.webkitExitFullscreen) {
+      document.webkitExitFullscreen();
+    } else if (document.msExitFullscreen) {
+      document.msExitFullscreen();
+    }
+  }
+}
+
+btnFullscreen.addEventListener('click', toggleFullscreen);
 
 // =========================
 // Fonctions de gestion des scores

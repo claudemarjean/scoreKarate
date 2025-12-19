@@ -1,3 +1,32 @@
+/* Bouton plein écran en haut à droite */
+#btn-fullscreen {
+  position: fixed;
+  top: 2vw;
+  right: 2vw;
+  z-index: 100;
+  background: #222;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px #0003;
+  width: 56px;
+  height: 56px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+#btn-fullscreen svg {
+  width: 32px;
+  height: 32px;
+}
+#btn-fullscreen:focus {
+  outline: 2px solid #ffd700;
+}
+#btn-fullscreen:hover, #btn-fullscreen:active {
+  background: #ffd70022;
+  transform: scale(1.08);
+}
 /*
   style.css - Score Karaté
   Design responsive, contrasté, couleurs AKA (rouge) et AO (bleu), boutons larges, polices système, pas de police externe.
@@ -138,23 +167,30 @@ html, body {
 }
 
 #chrono-input {
-  font-size: var(--input-size);
+  font-size: calc(var(--input-size) * 1.2);
   font-weight: bold;
   text-align: center;
-  border: none;
-  border-radius: var(--border-radius);
-  padding: 0.5vw 1vw;
+  border: 2px solid #ffd700;
+  border-radius: 1.8rem;
+  padding: 0.7vw 1vw;
   margin-bottom: 1vw;
-  background: #fff3;
-  color: var(--text-light);
+  background: #222;
+  color: #ffd700;
   outline: none;
-  width: 60%;
-  max-width: 200px;
-  transition: background 0.2s;
+  width: 70%;
+  max-width: 220px;
+  box-shadow: 0 2px 8px #0003;
+  letter-spacing: 0.05em;
+  transition: border 0.2s, background 0.2s;
+}
+#chrono-input:focus {
+  border: 2px solid #ffe066;
+  background: #333;
 }
 #chrono-input:disabled {
   background: #fff1;
   color: #ccc;
+  border: 2px solid #ccc;
 }
 
 #chrono-display {
