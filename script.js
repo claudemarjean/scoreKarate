@@ -39,12 +39,13 @@ function newMatch(base = {}) {
     ao: newFighter(),
     senshu: null,        // 'aka' | 'ao' | null
     senshuDecided: false, // déjà attribué une fois : plus de rappel
+    fx: null,            // dernière technique marquée, à animer : { at, side, type }
     result: null         // { winner: 'aka' | 'ao' | 'draw', reason }
   };
 }
 
 const state = {
-  settings: { event: 'Compétition de karaté', tatami: '1', atoshi: 15, sound: true, swap: false },
+  settings: { event: 'Compétition de karaté', tatami: '1', atoshi: 15, sound: true, anim: true, swap: false },
   match: newMatch(),
   undo: [],
   history: []
@@ -130,7 +131,7 @@ function undo() {
     before[s].name = m[s].name;
     before[s].club = m[s].club;
   });
-  Object.assign(m, before);
+  Object.assign(m, before, { fx: null });
   syncHistory();
   publish();
 }
@@ -145,12 +146,18 @@ function locked() {
 function addPoint(side, type) {
   if (locked()) return;
   if (!state.match.started) return toast("Le combat n'a pas commencé.");
-  act(m => { m[side][type]++; });
+  act(m => {
+    m[side][type]++;
+    m.fx = { at: Date.now(), side, type };
+  });
 }
 
 function removePoint(side, type) {
   if (locked() || state.match[side][type] === 0) return;
-  act(m => { m[side][type]--; });
+  act(m => {
+    m[side][type]--;
+    m.fx = null;
+  });
 }
 
 function setPenalty(side, level) {
@@ -492,6 +499,26 @@ function setupDisplay() {
 }
 
 // =========================
+// Animations
+// =========================
+let lastFx = null;
+
+function renderFx() {
+  const { fx } = state.match;
+  const at = fx ? fx.at : null;
+  if (at === lastFx) return;
+  lastFx = at;
+  // Pas d'animation d'un ancien point à l'ouverture de la page
+  if (!fx || !state.settings.anim || Date.now() - at > 3000) return TechniqueAnimation.stop($('fx'));
+  const swapped = IS_DISPLAY && state.settings.swap;
+  TechniqueAnimation.play($('fx'), { side: fx.side, type: fx.type, onRight: (fx.side === 'ao') !== swapped });
+  $(fx.side).querySelector('.score').animate(
+    [{ transform: 'scale(1)' }, { transform: 'scale(1.25)', color: '#ffd23f' }, { transform: 'scale(1)' }],
+    { duration: 600, easing: 'ease-out' }
+  );
+}
+
+// =========================
 // Affichage
 // =========================
 function statusText(m) {
@@ -553,6 +580,8 @@ function render() {
   $('clock').classList.toggle('running', m.running);
   $('status').textContent = statusText(m);
   SIDES.forEach(renderFighter);
+  document.body.classList.toggle('started', m.started);
+  renderFx();
   if (IS_DISPLAY) return;
 
   const end = outcome(m);
@@ -689,6 +718,7 @@ function setupControls() {
     $('s-tatami').value = s.tatami;
     $('s-atoshi').value = s.atoshi;
     $('s-sound').checked = s.sound;
+    $('s-anim').checked = s.anim;
     $('s-swap').checked = s.swap;
     $('dlg-settings').showModal();
   });
@@ -699,6 +729,7 @@ function setupControls() {
       tatami: $('s-tatami').value.trim(),
       atoshi: atoshi >= 0 && atoshi <= 60 ? atoshi : 15,
       sound: $('s-sound').checked,
+      anim: $('s-anim').checked,
       swap: $('s-swap').checked
     };
     publish();

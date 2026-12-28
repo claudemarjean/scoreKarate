@@ -11,6 +11,8 @@ Application web de score de karaté (kumite) pour les compétitions. Elle foncti
 5. À la fin, **Valider le résultat** : le vainqueur est proposé selon le règlement, la table confirme, l'écran public l'affiche.
 6. **Combat suivant**.
 
+Chaque point déclenche une courte animation (yuko : poing, waza-ari : pied au corps, ippon : pied à la tête). Elle se désactive dans **Réglages**.
+
 Le bouton **Aide** donne les raccourcis clavier. Tout est sauvegardé dans le navigateur : après une fermeture accidentelle, le combat est restauré chrono arrêté. **Résultats** permet d'exporter un fichier CSV lisible par Excel.
 
 ## Règles appliquées

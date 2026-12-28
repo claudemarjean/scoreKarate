@@ -146,6 +146,14 @@ nav button { padding: 6px 10px; font-size: .9rem; }
 #clock.running { color: #fff; }
 #clock.ending { color: #ff5a4d; }
 #status { min-height: 1.5em; font-size: 1.1rem; font-weight: 700; color: var(--gold); }
+/* Animation des techniques. Sur la table, elle prend la place du choix de durée,
+   inutile une fois le combat commencé : rien n'est masqué. */
+#fx { display: none; width: 100%; height: 15vh; min-height: 90px; }
+#fx svg { display: block; width: 100%; height: 100%; }
+.fx-name { fill: var(--gold); font-size: 36px; font-weight: 800; }
+.started #fx, .display #fx { display: block; }
+.started .durations { display: none; }
+.display #fx { height: 36vh; }
 .row, .durations { display: flex; justify-content: center; gap: 8px; width: 100%; }
 .row button { flex: 1; padding: 6px; }
 .durations button.on { background: var(--gold); color: #222; }
@@ -245,6 +253,7 @@ th, td { padding: 8px; border-bottom: 1px solid #ffffff26; text-align: left; }
 @media (max-height: 720px) and (min-width: 861px) {
   body:not(.display) .btn-point { min-height: 60px; }
   body:not(.display) #btn-clock { min-height: 54px; }
+  body:not(.display) #fx { height: 80px; min-height: 0; }
   body:not(.display) .fighter, body:not(.display) .center { gap: 5px; padding-block: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {

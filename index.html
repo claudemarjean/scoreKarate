@@ -40,6 +40,7 @@
     <section id="chrono" class="center">
       <div id="clock" role="timer">3:00</div>
       <div id="status" role="status"></div>
+      <div id="fx"></div>
 
       <div class="durations ctl" role="group" aria-label="Durée du combat">
         <button data-duration="90" title="Moins de 14 ans">1:30</button>
@@ -151,6 +152,7 @@
     <label class="line">Tatami <input id="s-tatami" maxlength="10"></label>
     <label class="line">Signal avant la fin (secondes) <input id="s-atoshi" type="number" min="0" max="60"></label>
     <label class="check"><input id="s-sound" type="checkbox"> Sons activés</label>
+    <label class="check"><input id="s-anim" type="checkbox"> Animations des techniques</label>
     <label class="check"><input id="s-swap" type="checkbox"> Écran public : AO à gauche, AKA à droite</label>
     <div class="actions"><button type="button" class="primary" data-close>Fermer</button></div>
   </dialog>
@@ -176,6 +178,7 @@
   <!-- Cloche : signal « atoshi baraku ». Buzzer : fin du temps. -->
   <audio id="bell-audio" src="bellsound.mp3" preload="auto"></audio>
   <audio id="buzzer-audio" src="beep.mp3" preload="auto"></audio>
+  <script src="animation.js"></script>
   <script src="script.js"></script>
 </body>
 </html>
