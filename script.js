@@ -576,6 +576,7 @@ function render() {
   document.body.classList.toggle('swap', IS_DISPLAY && s.swap);
 
   $('clock').textContent = formatTime(shownSeconds(m));
+  $('time-bar').firstElementChild.style.transform = `scaleX(${shownSeconds(m) / m.duration})`;
   $('clock').classList.toggle('ending', m.started && m.remaining <= s.atoshi * 1000);
   $('clock').classList.toggle('running', m.running);
   $('status').textContent = statusText(m);
