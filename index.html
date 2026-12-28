@@ -4,91 +4,178 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Score Karaté</title>
+  <link rel="icon" href="LOGO 15em .jpg">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <!-- Bouton plein écran -->
-  <button id="btn-fullscreen" title="Plein écran" aria-label="Plein écran">
-    <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect x="4" y="4" width="8" height="2" rx="1" fill="#ffd700"/>
-      <rect x="4" y="4" width="2" height="8" rx="1" fill="#ffd700"/>
-      <rect x="20" y="4" width="8" height="2" rx="1" fill="#ffd700"/>
-      <rect x="26" y="4" width="2" height="8" rx="1" fill="#ffd700"/>
-      <rect x="4" y="26" width="8" height="2" rx="1" fill="#ffd700"/>
-      <rect x="4" y="20" width="2" height="8" rx="1" fill="#ffd700"/>
-      <rect x="20" y="26" width="8" height="2" rx="1" fill="#ffd700"/>
-      <rect x="26" y="20" width="2" height="8" rx="1" fill="#ffd700"/>
-    </svg>
-  </button>
-  <div id="scoreboard">
-    <!-- Zone Combattant AKA (Rouge) -->
-    <section id="aka" class="fighter red">
-      <div class="label">AKA</div>
-      <input type="text" id="aka-name" class="fighter-name" value="Nom AKA" maxlength="20" autocomplete="off">
-      <div class="score-row">
-        <div class="points-buttons left">
-          <button class="btn-point" data-fighter="aka" data-points="3">Ippon +3</button>
-          <button class="btn-point" data-fighter="aka" data-points="2">Waza-ari +2</button>
-          <button class="btn-point" data-fighter="aka" data-points="1">Yuko +1</button>
-        </div>
-        <div id="aka-score" class="score">0</div>
-      </div>
-    </section>
+  <!-- .ctl : visible seulement sur l'écran de la table / .pub : seulement sur l'écran public -->
+  <header>
+    <img src="LOGO 15em .jpg" alt="Logo HMKC" class="logo">
+    <div class="event">
+      <strong id="event-name"></strong>
+      <span id="tatami"></span>
+    </div>
+    <div class="match-fields ctl">
+      <label>Combat n° <input id="f-number" maxlength="8" size="4" autocomplete="off"></label>
+      <label>Catégorie <input id="f-category" maxlength="50" size="22" autocomplete="off" placeholder="Seniors M -67 kg"></label>
+      <label>Tour <input id="f-round" list="rounds" maxlength="30" size="12" autocomplete="off" placeholder="1/4 finale"></label>
+      <datalist id="rounds">
+        <option value="Éliminatoires"><option value="1/16 finale"><option value="1/8 finale"><option value="1/4 finale">
+        <option value="1/2 finale"><option value="Repêchage"><option value="Place de 3e"><option value="Finale"><option value="Poule">
+      </datalist>
+    </div>
+    <div class="match-info pub" id="match-info"></div>
+    <nav class="ctl">
+      <button id="btn-display" title="Ouvrir l'écran destiné au public (2e écran ou projecteur)">Écran public</button>
+      <button id="btn-history">Résultats</button>
+      <button id="btn-settings">Réglages</button>
+      <button id="btn-help">Aide</button>
+      <button id="btn-fullscreen">Plein écran</button>
+    </nav>
+  </header>
 
-    <!-- Zone Chronomètre Centrale -->
+  <main id="scoreboard">
+    <section id="aka" class="fighter red" data-side="aka" aria-label="AKA (rouge)"></section>
+
     <section id="chrono" class="center">
-      <img src="LOGO 15em .jpg" alt="Logo" id="logo" class="logo-img">
-      <div class="label">Chronomètre(sec)</div>
-      <input type="number" id="chrono-input" min="1" max="5999" value="180" step="1" autocomplete="off" placeholder="Secondes"> <!-- en secondes -->
-      <div id="chrono-display">03:00</div>
-      <div class="chrono-controls">
-        <button id="btn-start" title="Démarrer" aria-label="Démarrer">
-          <!-- Icône Play -->
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="18" cy="18" r="17" stroke="#4caf50" stroke-width="2" fill="#222"/>
-            <polygon points="14,11 28,18 14,25" fill="#4caf50"/>
-          </svg>
-        </button>
-        <button id="btn-pause" title="Pause" aria-label="Pause">
-          <!-- Icône Pause -->
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="18" cy="18" r="17" stroke="#ff9800" stroke-width="2" fill="#222"/>
-            <rect x="12" y="11" width="4" height="14" rx="1" fill="#ff9800"/>
-            <rect x="20" y="11" width="4" height="14" rx="1" fill="#ff9800"/>
-          </svg>
-        </button>
-        <button id="btn-reset" title="Réinitialiser" aria-label="Réinitialiser">
-          <!-- Icône Reset -->
-          <svg width="36" height="36" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="18" cy="18" r="17" stroke="#e91e63" stroke-width="2" fill="#222"/>
-            <path d="M24 18a6 6 0 1 1-6-6" stroke="#e91e63" stroke-width="2" fill="none"/>
-            <polygon points="18,8 24,12 18,16" fill="#e91e63"/>
-          </svg>
-        </button>
-        <button id="btn-shibaraku">Shibaraku</button>
-      </div>
-    </section>
+      <div id="clock" role="timer">3:00</div>
+      <div id="status" role="status"></div>
 
-    <!-- Zone Combattant AO (Bleu) -->
-    <section id="ao" class="fighter blue">
-      <div class="label">AO</div>
-      <input type="text" id="ao-name" class="fighter-name" value="Nom AO" maxlength="20" autocomplete="off">
-      <div class="score-row">
-        <div id="ao-score" class="score">0</div>
-        <div class="points-buttons right">
-          <button class="btn-point" data-fighter="ao" data-points="3">Ippon +3</button>
-          <button class="btn-point" data-fighter="ao" data-points="2">Waza-ari +2</button>
-          <button class="btn-point" data-fighter="ao" data-points="1">Yuko +1</button>
+      <div class="durations ctl" role="group" aria-label="Durée du combat">
+        <button data-duration="90" title="Moins de 14 ans">1:30</button>
+        <button data-duration="120" title="Cadets et juniors">2:00</button>
+        <button data-duration="180" title="Moins de 21 ans et seniors">3:00</button>
+        <input id="f-duration" size="5" maxlength="5" autocomplete="off" aria-label="Durée personnalisée (min:s)" title="Durée personnalisée : 2:30, ou 150 secondes">
+      </div>
+
+      <button id="btn-clock" class="ctl">HAJIME</button>
+      <div class="row ctl">
+        <button id="btn-minus" title="Retirer une seconde (chrono arrêté)">−1 s</button>
+        <button id="btn-plus" title="Ajouter une seconde (chrono arrêté)">+1 s</button>
+        <button id="btn-bell" title="Sonner la cloche">Cloche</button>
+      </div>
+      <button id="btn-undo" class="ctl">Annuler la dernière action</button>
+
+      <div class="finish ctl">
+        <button id="btn-finish">Valider le résultat</button>
+        <div class="row">
+          <button id="btn-restart">Recommencer</button>
+          <button id="btn-next">Combat suivant</button>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- Audio pour la cloche (shibaraku) -->
+    <section id="ao" class="fighter blue" data-side="ao" aria-label="AO (bleu)"></section>
+  </main>
+
+  <template id="fighter-template">
+    <div class="fighter-head">
+      <div class="label"></div>
+      <div class="winner-tag">VAINQUEUR</div>
+    </div>
+    <input class="name ctl" maxlength="40" autocomplete="off" placeholder="Nom du compétiteur" aria-label="Nom">
+    <input class="club ctl" maxlength="40" autocomplete="off" placeholder="Club / ligue" aria-label="Club ou ligue">
+    <div class="name-text pub"></div>
+    <div class="club-text pub"></div>
+    <div class="score-line">
+      <div class="score">0</div>
+      <button class="senshu" title="Attribuer ou retirer le senshu">SENSHU</button>
+    </div>
+    <div class="points ctl">
+      <div><button class="btn-point" data-type="y"><b>YUKO</b> +1 <kbd></kbd></button><button class="btn-less" data-type="y"></button></div>
+      <div><button class="btn-point" data-type="w"><b>WAZA-ARI</b> +2 <kbd></kbd></button><button class="btn-less" data-type="w"></button></div>
+      <div><button class="btn-point" data-type="i"><b>IPPON</b> +3 <kbd></kbd></button><button class="btn-less" data-type="i"></button></div>
+    </div>
+    <div class="penalties" role="group" aria-label="Pénalités">
+      <button data-level="1" title="Chui 1">C1</button>
+      <button data-level="2" title="Chui 2">C2</button>
+      <button data-level="3" title="Chui 3">C3</button>
+      <button data-level="4" title="Hansoku-chui">HC</button>
+      <button data-level="5" title="Hansoku">H</button>
+    </div>
+  </template>
+
+  <dialog id="dlg-result">
+    <form method="dialog">
+      <h2>Résultat du combat</h2>
+      <p id="result-hint"></p>
+      <div class="choices">
+        <label class="red"><input type="radio" name="winner" value="aka" required> AKA <span id="res-aka"></span></label>
+        <label class="blue"><input type="radio" name="winner" value="ao"> AO <span id="res-ao"></span></label>
+        <label><input type="radio" name="winner" value="draw"> Hikiwake (équipes / poules)</label>
+      </div>
+      <label class="line">Motif
+        <select id="res-reason">
+          <option>Points</option><option>Écart de 8 points</option><option>Senshu</option>
+          <option>Nombre d'ippon</option><option>Nombre de waza-ari</option><option>Hantei</option>
+          <option>Hansoku</option><option>Shikkaku</option><option>Kiken</option><option>Hikiwake</option>
+        </select>
+      </label>
+      <div class="actions">
+        <button type="button" data-close>Annuler</button>
+        <button type="submit" class="primary" value="ok">Valider et afficher</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-confirm">
+    <form method="dialog">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-text"></p>
+      <div class="actions">
+        <button type="button" data-close>Annuler</button>
+        <button type="submit" class="primary" value="ok">Confirmer</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="dlg-history" class="wide">
+    <h2>Résultats enregistrés</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>N°</th><th>Catégorie</th><th>Tour</th><th>AKA</th><th>Score</th><th>AO</th><th>Vainqueur</th><th>Motif</th><th>Heure</th></tr></thead>
+        <tbody id="history-body"></tbody>
+      </table>
+      <p id="history-empty">Aucun résultat validé pour le moment.</p>
+    </div>
+    <div class="actions">
+      <button id="btn-clear">Tout effacer</button>
+      <button id="btn-csv">Exporter (Excel / CSV)</button>
+      <button type="button" class="primary" data-close>Fermer</button>
+    </div>
+  </dialog>
+
+  <dialog id="dlg-settings">
+    <h2>Réglages</h2>
+    <label class="line">Compétition <input id="s-event" maxlength="60"></label>
+    <label class="line">Tatami <input id="s-tatami" maxlength="10"></label>
+    <label class="line">Signal avant la fin (secondes) <input id="s-atoshi" type="number" min="0" max="60"></label>
+    <label class="check"><input id="s-sound" type="checkbox"> Sons activés</label>
+    <label class="check"><input id="s-swap" type="checkbox"> Écran public : AO à gauche, AKA à droite</label>
+    <div class="actions"><button type="button" class="primary" data-close>Fermer</button></div>
+  </dialog>
+
+  <dialog id="dlg-help">
+    <h2>Raccourcis clavier</h2>
+    <table class="keys">
+      <tr><th></th><th>AKA</th><th>AO</th></tr>
+      <tr><td>Yuko +1</td><td><kbd>A</kbd></td><td><kbd>U</kbd></td></tr>
+      <tr><td>Waza-ari +2</td><td><kbd>Z</kbd></td><td><kbd>I</kbd></td></tr>
+      <tr><td>Ippon +3</td><td><kbd>E</kbd></td><td><kbd>O</kbd></td></tr>
+      <tr><td>Senshu</td><td><kbd>R</kbd></td><td><kbd>P</kbd></td></tr>
+      <tr><td>Pénalité suivante</td><td><kbd>C</kbd></td><td><kbd>N</kbd></td></tr>
+    </table>
+    <p><kbd>Espace</kbd> démarre ou arrête le chrono. <kbd>Ctrl</kbd>+<kbd>Z</kbd> annule la dernière action.</p>
+    <p>Pour corriger une pénalité, cliquez sur le niveau actuel : il descend d'un cran. Le bouton « − » sous chaque technique la retire.</p>
+    <p>Le senshu est donné par l'arbitre : le bouton clignote quand un seul compétiteur a marqué, à vous de le confirmer.</p>
+    <div class="actions"><button type="button" class="primary" data-close>Fermer</button></div>
+  </dialog>
+
+  <div id="toast" role="alert"></div>
+
+  <!-- Cloche : signal « atoshi baraku ». Buzzer : fin du temps. -->
   <audio id="bell-audio" src="bellsound.mp3" preload="auto"></audio>
-  <!-- Audio beep électronique officiel fin de temps -->
   <audio id="buzzer-audio" src="beep.mp3" preload="auto"></audio>
-
   <script src="script.js"></script>
 </body>
 </html>
